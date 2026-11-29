@@ -49,7 +49,7 @@
 <header class="sitenav"><a class="sitebrand" href="index-ja.html"><img src="img/icon.png" alt="" width="28" height="28">Kanau</a><div class="sitenavr"><div class="sitelinks"><a href="index-ja.html#pricing">料金</a><a href="fixtures-ja.html">灯体</a><a href="manual-ja.html">説明書</a><a href="support-ja.html">サポート</a></div><label class="langsel"><span class="vh">言語</span><select onchange="location.href=this.value"><option value="lite.html" lang="en">English</option><option value="lite-ja.html" lang="ja" selected>日本語</option><option value="lite-de.html" lang="de">Deutsch</option><option value="lite-fr.html" lang="fr">Français</option><option value="lite-ko.html" lang="ko">한국어</option><option value="lite-zh-Hans.html" lang="zh-Hans">简体中文</option><option value="lite-zh-Hant.html" lang="zh-Hant">繁體中文</option><option value="lite-es.html" lang="es">Español</option><option value="lite-pt-BR.html" lang="pt-BR">Português (Brasil)</option><option value="lite-it.html" lang="it">Italiano</option><option value="lite-nl.html" lang="nl">Nederlands</option><option value="lite-pl.html" lang="pl">Polski</option><option value="lite-cs.html" lang="cs">Čeština</option><option value="lite-sv.html" lang="sv">Svenska</option><option value="lite-da.html" lang="da">Dansk</option><option value="lite-no.html" lang="no">Norsk</option><option value="lite-fi.html" lang="fi">Suomi</option><option value="lite-tr.html" lang="tr">Türkçe</option><option value="lite-id.html" lang="id">Bahasa Indonesia</option><option value="lite-th.html" lang="th">ไทย</option><option value="lite-ar.html" lang="ar">العربية</option><option value="lite-hi.html" lang="hi">हिन्दी</option><option value="lite-vi.html" lang="vi">Tiếng Việt</option></select></label></div></header>
 <div class="hero">
   <h1>Kanau&nbsp;Lite</h1>
-  <p class="sub">Kanau&nbsp;Lite 1.3 (31) の時点</p>
+  <p class="sub">Kanau&nbsp;Lite 1.4 (36) の時点</p>
 </div>
 
 <p>Kanau&nbsp;Lite は、iPhone や iPad を 1 台の灯体にする無料のアプリです。卓から <span style="white-space:nowrap">Art-Net</span> か sACN で送った DMX を受け取り、画面の色と明るさ、背面のライト、振動を動かします。アカウントの登録も広<span class="nw">告もありません。</span></p>
@@ -80,6 +80,7 @@
   <li>CONTROL を開いているときは、<wbr><code>LIGHT</code>、<wbr><code>MACRO</code>、<wbr><code>MEDIA</code> のボタン。</li>
   <li>選んだ画面の中身と、いちばん下の START。START はどの画面でも同じ<span class="nw">場所にあります。</span></li>
 </ul>
+<p>iPad と、画面の背の低い iPhone では、中身が多く入るようにパネルが高く開きます。それでも画面の 1 割以上は灯り<span class="nw">のまま見えます。</span></p>
 <p>パネルを閉じるには、START を押すか、左上の × を押すか、パネルの上端の線をつかんで下へ払います。どれで閉じても、START を押した<span class="nw">ときと同じです。</span></p>
 <p>灯りの間にパネルを開くには、右上の薄いスイッチを右端までスライドし、現れた EDIT を押します。EDIT は 3 秒で消えます。灯りや宛先の画面をタップしても、パネ<span class="nw">ルは開きません。</span></p>
 
@@ -98,21 +99,35 @@
 <p>その下に、パネルの開き方が小さく出ます。宛先の画面はタップしても何も起きません。DMX が OFF の間は宛先の画面は出ず、手元の<span class="nw">灯りになります。</span></p>
 
 <h2>CONTROL</h2>
-<p>CONTROL は、手元で灯すときの明るさと色を決める画面です。中に LIGHT、MACRO、MEDIA の 3 つがあります。決めた値は保存され、次に開いたときも同じです。スライダーは触った所へ跳ばず、指を動かした<span class="nw">分だけ動きます。</span></p>
+<p>CONTROL は、手元で灯すときの明るさと色を決める画面です。中に LIGHT、MACRO、MEDIA の 3 つがあります。決めた値は保存され、次に開いたときも同じです。スライダーは触った所へ跳ばず、指を動かした分だけ動きます。MACRO の一覧は、選んでも閉じません。後ろで灯りが替わるのを見ながら、続けて選べます。閉じるときは一覧<span class="nw">の外を押します。</span></p>
 <p>LIGHT には次の<span class="nw">ものが並びます。</span></p>
 <ul>
   <li><strong>Intensity</strong>: 明る<span class="nw">さです。</span></li>
-  <li><strong>WHITE と COLOR</strong>: WHITE では、Color Temperature と、2700、3000、3200、4300、5600、6500 のボタン、Green / Magenta で白を決めます。Green / Magenta は左がマゼンタ、右がグリーンで、真ん中の近くでは 0 になります。COLOR では、Hue と Saturation <span class="nw">で色を決めます。</span></li>
+  <li><strong>WHITE と COLOR</strong>: WHITE では、Color Temperature と、2700、3000、3200、4300、5600、6500 のボタン、Green / Magenta で白を決めます。Green / Magenta は左がマゼンタ、右がグリーンで、真ん中の近くでは 0 になります。COLOR では、Hue と Saturation で色を決めます。Hue の下には色のボタンが 6 つあり、赤・黄・緑・シアン・青・マゼンタを彩度 100 で選べます。ボタンが点くのは、色がちょうどその色<span class="nw">のときだけです。</span></li>
   <li><strong>Back Light</strong>: 背面のライトの明るさです。背面のライトがない端<span class="nw">末には出ません。</span></li>
 </ul>
-<p>絵柄を出している間は、WHITE の代わりに ORIGINAL が出ます。ORIGINAL は、その絵柄が持っている色です。絵柄か画像か動画を出している間は、LIGHT のいちばん上にその名前と STOP が出ます。STOP を押すと絵柄と画像を止め、LIGHT で決めた色だけになります。CANDLE、FIRE、CLOCK、BEACON、TRAFFIC LIGHT、CROSSWALK のときは、LIGHT に色の設定は出ません。本物の物を写す絵柄なので、いつも自<span class="nw">分の色で出ます。</span></p>
+<p>絵柄を出している間は、WHITE の代わりに ORIGINAL が出ます。ORIGINAL は、その絵柄が持っている色です。絵柄か画像か動画を出している間は、LIGHT のいちばん上にその名前と STOP が出ます。STOP を押すと絵柄と画像を止め、LIGHT で決めた色だけになります。CANDLE、FIRE、CLOCK、BEACON、TRAFFIC LIGHT、CROSSWALK のときは、LIGHT に色の設定は出ません。本物の物を写す絵柄なので、いつも自分の色で出ます。<span class="nw">HIGHWAY も同じです。</span></p>
 <p>MACRO には次の<span class="nw">ものが並びます。</span></p>
 <ul>
-  <li><strong>Pattern</strong>: 一覧から絵柄を選びます。SOLID と、動く 19 の絵柄です(下の「FX &amp; MEDIA」の Content と同じ)。CANDLE や CLOCK のように物を写す絵柄<span class="nw">が先に並びます。</span></li>
-  <li><strong>Color Macro</strong>: 一覧から色を選びます。最初に、絵柄が持つ色の組 Original 1〜6 が名前で並びます。SOLID にはありません。FROM LIGHT は LIGHT で決めた色で、その後に 15 色が並びます。LIGHT で色を変えると、Color Macro の色は外れます。CANDLE、FIRE、CLOCK、BEACON ではこの欄の名前が Type、TRAFFIC LIGHT と CROSSWALK では Country になり、一覧には自分の種類<span class="nw">だけが並びます。</span></li>
-  <li><strong>Speed、Amount、Size</strong>: 絵柄の速さと姿です。それぞれ、いまの絵柄で変わるものの名前で出ます(たとえば CANDLE なら Flicker)。その絵柄で効かないものは薄くなり、SOLID の間は 3 つとも薄くなります。TRAFFIC LIGHT と CROSSWALK では Amount が Direction になり、A と B の 2 つのボ<span class="nw">タンで選びます。</span></li>
+  <li><strong>Pattern</strong>: 一覧から絵柄を選びます。SOLID と、動く 20 の絵柄です(下の「FX &amp; MEDIA」の Content と同じ)。CANDLE や CLOCK のように物を写す絵柄が先に並びます。FIRE は SOLID のす<span class="nw">ぐ下にあります。</span></li>
+  <li><strong>Color Macro</strong>: 一覧から色を選びます。最初に、絵柄が持つ色の組 Original 1〜6 が名前で並びます。SOLID にはありません。FROM LIGHT は LIGHT で決めた色で、その後に 15 色が並びます。LIGHT で色を変えると、Color Macro の色は外れます。CANDLE、FIRE、CLOCK、BEACON ではこの欄の名前が Type、TRAFFIC LIGHT と CROSSWALK では Country になり、一覧には自分の種類だけが並びます。HIGHWAY では、この代わりに Type と Lamp の 2 つの一覧が出ます(下の「<span class="nw">HIGHWAY」)。</span></li>
+  <li><strong>Intensity</strong>: LIGHT と同じ明るさです。画像や動画が出てい<span class="nw">る間も効きます。</span></li>
+  <li><strong>Speed、Amount、Size</strong>: 絵柄の速さと姿です。それぞれ、いまの絵柄で変わるものの名前で出ます(たとえば CANDLE なら Flicker)。その絵柄で効かないものは薄くなり、SOLID の間は 3 つとも薄くなります。TRAFFIC LIGHT と CROSSWALK では Amount が Direction になり、A と B の 2 つのボタンで選びます。BEACON、TRAFFIC LIGHT、CROSSWALK では、何台かの携帯をぴったり同じ速さにそろえられるよう、Speed が 1〜5 の 5 つのボタンになります。下の 1 行に、そ<span class="nw">ろえ方が出ます。</span></li>
 </ul>
-<p>MEDIA の Media で、棚に入れた画像か動画を選びます(下の「Media」)。一覧には Off と、何か入っている番号だけが出ます。Play、Pause、Restart で再生を操作し、Restart は押すたびに頭から流します。画像か動画を出している間は、LIGHT の色と MACRO が薄くなり、Intensity と Back Light <span class="nw">だけが効きます。</span></p>
+<p>絵柄ごとに、選んだ Original や種類と、Speed、Amount、Size を覚えています。別の絵柄に替えて戻ると、離れた<span class="nw">ときのままです。</span></p>
+<p>MEDIA の Media で、棚に入れた画像か動画を選びます(下の「Media」)。一覧には Off と、何か入っている番号だけが出ます。Play、Pause、Restart で再生を操作し、Restart は押すたびに頭から流します。画像か動画を出している間は、LIGHT の色と MACRO が薄くなり、Intensity と Back Light だけが効きます。いちばん下の Media の行から、SETUP と同じよう<span class="nw">に棚を開けます。</span></p>
+
+<h2>HIGHWAY</h2>
+<p>HIGHWAY は、一列に並べた携帯に光を流します。道路の灯りが通り過ぎていくような光です。卓もネットワークも要りません。どの携帯もいまの時刻から光を決めるので、同じ設定の携帯どうしは足並みがそろいます。携帯ごとに違うのは <span class="nw">Position だけです。</span></p>
+<p>MACRO で、HIGHWAY には次の<span class="nw">ものがあります。</span></p>
+<ul>
+  <li><strong>Type</strong>: 通り過ぎるもの。Street、Tunnel、Oncoming<span class="nw"> から選びます。</span></li>
+  <li><strong>Lamp</strong>: 灯りの種類。Street と Tunnel は Sodium か LED、Oncoming は Halogen か<span class="nw"> LED です。</span></li>
+  <li><strong>Speed</strong>: 1〜5 の 5 つのボタン。1 つ上がるごとに速さが倍になります。3 では、光が 1 秒に携帯 10 <span class="nw">台ぶん進みます。</span></li>
+  <li><strong>Position</strong>: この携帯が列の何番目か。1〜32 です。− と + で動かすか、番号を押して一<span class="nw">覧から選びます。</span></li>
+  <li><strong>Spacing</strong>: 1〜5 の 5 つのボタンで、灯りと次の灯りの間隔を決めます。1 で携帯およそ 3 台ぶん、5 で <span class="nw">60 台ぶんです。</span></li>
+</ul>
+<p>携帯を横一列に並べ、左から 1, 2, 3… と Position を付けます。Position 以外は、どの携帯も同じにします。パネルを閉じると、画面のまん中に自分の Position が大きく 3 秒出るので、並び順を確かめられます。TRAFFIC LIGHT と CROSSWALK では、同じように A か<span class="nw"> B が出ます。</span></p>
 
 <h2>SETUP</h2>
 <p>上から順に並<span class="nw">びます。</span></p>
@@ -188,7 +203,7 @@
     <tr><td>6</td><td>Green</td><td>0–100%</td></tr>
     <tr><td>7</td><td>Blue</td><td>0–100%</td></tr>
     <tr><td>8</td><td>Color Macro</td><td>0 Off · 5 Original 1 · 10 Original 2 · 15 Original 3 · 20 Original 4 · 25 Original 5 · 30 Original 6 · 50–124 15 colors, 5 each · Home 0</td></tr>
-    <tr><td>9</td><td>Content</td><td>0 SOLID · 5 GLINT · 10 SWEEP · 15 KALEIDO · 20 WATER · 25 FIRE · 30 TV · 35 AURORA · 40 PAPARAZZI · 45 POLICE · 50 SNOW GLOBE · 55 STRING LIGHTS · 60 MUSIC · 65 CLOCK · 70 LAVA LAMP · 75 CANDLE · 80 NEON · 85 BEACON · 90 TRAFFIC LIGHT · 95 CROSSWALK · Home 0</td></tr>
+    <tr><td>9</td><td>Content</td><td>0 SOLID · 5 GLINT · 10 SWEEP · 15 KALEIDO · 20 WATER · 25 FIRE · 30 TV · 35 AURORA · 40 PAPARAZZI · 45 POLICE · 50 SNOW GLOBE · 55 STRING LIGHTS · 60 MUSIC · 65 CLOCK · 70 LAVA LAMP · 75 CANDLE · 80 NEON · 85 BEACON · 90 TRAFFIC LIGHT · 95 CROSSWALK · 100 HIGHWAY · Home 0</td></tr>
     <tr><td>10</td><td>Speed</td><td>0 Slow · 128 Normal · 255 Fast · Home 128</td></tr>
     <tr><td>11</td><td>Amount</td><td>0–255 · Home 128</td></tr>
     <tr><td>12</td><td>Size</td><td>0–255 · Home 128</td></tr>
@@ -203,10 +218,11 @@
   </tbody>
 </table>
 <p>画面は黒の上に、まず Media で選んだ画像か動画、その上に Content で選んだ絵柄を重ねて作ります。Mix はその割合で、0 では画像か動画だけ、255 では絵柄だけが見えます。Media が 0 のときや、その番号に何も入っていないときは、絵柄だけが出ます。Reserved 1 と Reserved 2 は、何もしない<span class="nw">チャンネルです。</span></p>
-<p>Content の最初の SOLID は、画面を色で塗ります。初期値のままなら、FX &amp; MEDIA は SCREEN RGB と同じ光になります。残りの 19 は動く絵柄で、Speed で動きの速さを、Amount と Size で絵柄の姿を変えます。Content の 100–255 は空きで、<span class="nw">SOLID と同じです。</span></p>
-<p>絵柄はそれぞれ自分の色を持つので、色を何も設定しなくても、そのまま見られる姿で流れます。Crossfade は、0 で絵柄自身の色、255 で Red、Green、Blue の色になります。CANDLE、FIRE、CLOCK、BEACON、TRAFFIC LIGHT、CROSSWALK は、Crossfade がどこにあっても自<span class="nw">分の色で出ます。</span></p>
-<p>Color Macro は 5 ずつ区切られています。5–34 の Original 1〜6 は、その絵柄が持つ色の組です。50 から 5 ずつ、次の 15 色が並びます: 3200 K、4300 K、5600 K、Red、Orange、Amber、Yellow、Green、Cyan、Sky Blue、Blue、Deep Blue、Lavender、Magenta、Pink。0–4、35–49、125–255 は Off と同じです。CANDLE、FIRE、CLOCK、BEACON、TRAFFIC LIGHT、CROSSWALK は色を取りません。15 色のどれかを送ると Original 1 で出ます。BEACON はいつも Aviation Red です。CONTROL では Original 1〜6 が名前で出ます。たとえば CANDLE は Single、Pair、Trio、Japanese、Tea Lights、Candelabra、TRAFFIC LIGHT と CROSSWALK は Japan、USA、UK、Germany、France、China です。SETUP の Channels で<span class="nw">は番号で出ます。</span></p>
+<p>Content の最初の SOLID は、画面を色で塗ります。初期値のままなら、FX &amp; MEDIA は SCREEN RGB と同じ光になります。残りの 20 は動く絵柄で、Speed で動きの速さを、Amount と Size で絵柄の姿を変えます。Content の 105–255 は空きで、<span class="nw">SOLID と同じです。</span></p>
+<p>絵柄はそれぞれ自分の色を持つので、色を何も設定しなくても、そのまま見られる姿で流れます。Crossfade は、0 で絵柄自身の色、255 で Red、Green、Blue の色になります。CANDLE、FIRE、CLOCK、BEACON、TRAFFIC LIGHT、CROSSWALK は、Crossfade がどこにあっても自分の色で出ます。<span class="nw">HIGHWAY も同じです。</span></p>
+<p>Color Macro は 5 ずつ区切られています。5–34 の Original 1〜6 は、その絵柄が持つ色の組です。50 から 5 ずつ、次の 15 色が並びます: 3200 K、4300 K、5600 K、Red、Orange、Amber、Yellow、Green、Cyan、Sky Blue、Blue、Deep Blue、Lavender、Magenta、Pink。0–4、35–49、125–255 は Off と同じです。CANDLE、FIRE、CLOCK、BEACON、TRAFFIC LIGHT、CROSSWALK は色を取りません。15 色のどれかを送ると Original 1 で出ます。BEACON はいつも Aviation Red です。CONTROL では Original 1〜6 が名前で出ます。たとえば CANDLE は Single、Pair、Trio、Japanese、Tea Lights、Candelabra、TRAFFIC LIGHT と CROSSWALK は Japan、USA、UK、Germany、France、China です。SETUP の Channels では番号で出ます。HIGHWAY も色を取りません。HIGHWAY の Original 1〜6 は Type と Lamp の組で、Street · Sodium、Street · LED、Tunnel · Sodium、Tunnel · LED、Oncoming · Halogen、Oncoming ·<span class="nw"> LED です。</span></p>
 <p>TRAFFIC LIGHT と CROSSWALK では、Amount が向きを決めます。128–255 が A、0–127 が B です。A と B は同じ周期を半周ずらして回ります。交差点では、2 本の道に 1 <span class="nw">台ずつ置きます。</span></p>
+<p>HIGHWAY では、Amount が 8 刻みで Position を決めます。0–7 が 1、8–15 が 2 と続き、248–255 が 32 です。Size は Spacing を決めます。卓からは、Speed と Size に 5 つのボタンの値<span class="nw">以外も送れます。</span></p>
 <p>画像と動画は、自分の色のまま出ます。Color Temp で暖かい方か冷たい方へずらせて、Screen Dimmer で暗くできます。動画は音を出さずに再生し、終わると頭からまた流れます。Playback は動画を再生するか一時停止します。Restart は、値が 171–255 に入った瞬間に 1 度だけ動画<span class="nw">を頭に戻します。</span></p>
 
 <h2>SIMPLE FX</h2>
@@ -259,7 +275,7 @@
 <p>卓では、Media のチャンネルで番号を選びます。1–5 が 1、6–10 が 2 と続き、251–255 が 51 です。ファイルはこの端末に置かれ、どこに<span class="nw">も送られません。</span></p>
 
 <h2>卓でパッチする</h2>
-<p>Kanau では、この端末を Kanau&nbsp;Lite として、同じモードでパッチします(<a href="manual-ja.html#patch">説明書の 03 章</a>)。Kanau 1.3 の Kanau&nbsp;Lite のチャンネルは、Kanau&nbsp;Lite 1.3 と同じです。Kanau&nbsp;Lite 1.1 に合わせて作った灯体は、そのまま使えます。1.2 で足した値は、1.1 では空<span class="nw">きだった所です。</span></p>
+<p>Kanau では、この端末を Kanau&nbsp;Lite として、同じモードでパッチします(<a href="manual-ja.html#patch">説明書の 03 章</a>)。Kanau 1.4 の Kanau&nbsp;Lite のチャンネルは、Kanau&nbsp;Lite 1.4 と同じです。Kanau&nbsp;Lite 1.1 に合わせて作った灯体は、そのまま使えます。1.2 で足した値は、1.1 では空<span class="nw">きだった所です。</span></p>
 <p>ほかの卓では、SETUP の Channels と同じ順にチャンネルを並べた灯体を作り、同じアドレスにパッチします。チャンネルはすべて <span class="nw">8 ビットです。</span></p>
 <p>Kanau&nbsp;Lite 1.0 に合わせてパッチした灯体は、14、15、18、19 のモードのチャンネルの数と、Color Macro と Content の値が違います。Kanau でもほかの卓でも、パッチし<span class="nw">直してください。</span></p>
 <p><span style="white-space:nowrap">Art-Net</span> では、ノードを探す問い合わせ(ArtPoll)に <code class="q">Kanau&nbsp;Lite · U1 · 001</code> のような名前で応答します。ノードの一覧を出せる卓では、Universe と Address 付きのこの名前<span class="nw">で見つかります。</span></p>

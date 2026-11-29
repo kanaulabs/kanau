@@ -49,7 +49,7 @@
 <header class="sitenav"><a class="sitebrand" href="index-fi.html"><img src="img/icon.png" alt="" width="28" height="28">Kanau</a><div class="sitenavr"><div class="sitelinks"><a href="index-fi.html#pricing">Hinnat</a><a href="fixtures-fi.html">Valaisimet</a><a href="manual-fi.html">Käyttöopas</a><a href="support-fi.html">Tuki</a></div><label class="langsel"><span class="vh">Kieli</span><select onchange="location.href=this.value"><option value="lite.html" lang="en">English</option><option value="lite-ja.html" lang="ja">日本語</option><option value="lite-de.html" lang="de">Deutsch</option><option value="lite-fr.html" lang="fr">Français</option><option value="lite-ko.html" lang="ko">한국어</option><option value="lite-zh-Hans.html" lang="zh-Hans">简体中文</option><option value="lite-zh-Hant.html" lang="zh-Hant">繁體中文</option><option value="lite-es.html" lang="es">Español</option><option value="lite-pt-BR.html" lang="pt-BR">Português (Brasil)</option><option value="lite-it.html" lang="it">Italiano</option><option value="lite-nl.html" lang="nl">Nederlands</option><option value="lite-pl.html" lang="pl">Polski</option><option value="lite-cs.html" lang="cs">Čeština</option><option value="lite-sv.html" lang="sv">Svenska</option><option value="lite-da.html" lang="da">Dansk</option><option value="lite-no.html" lang="no">Norsk</option><option value="lite-fi.html" lang="fi" selected>Suomi</option><option value="lite-tr.html" lang="tr">Türkçe</option><option value="lite-id.html" lang="id">Bahasa Indonesia</option><option value="lite-th.html" lang="th">ไทย</option><option value="lite-ar.html" lang="ar">العربية</option><option value="lite-hi.html" lang="hi">हिन्दी</option><option value="lite-vi.html" lang="vi">Tiếng Việt</option></select></label></div></header>
 <div class="hero">
   <h1>Kanau&nbsp;Lite</h1>
-  <p class="sub">Kanau&nbsp;Lite 1.3 (31) -version mukaan</p>
+  <p class="sub">Kanau&nbsp;Lite 1.4 (36) -version mukaan</p>
 </div>
 
 <p>Kanau&nbsp;Lite on ilmainen sovellus, joka muuttaa iPhonen tai iPadin yhdeksi valoksi. Se vastaanottaa valopöydästä <span style="white-space:nowrap">Art-Net</span>in tai sACN:n kautta lähetetyn DMX:n ja ohjaa näytön, takavalon ja värinän väriä ja kirkkautta. Tiliä ei tarvitse luoda, eikä mainoksia&nbsp;ole.</p>
@@ -80,6 +80,7 @@
   <li>Kun CONTROL on auki, painikkeet <code>LIGHT</code>, <code>MACRO</code> ja <code>MEDIA</code>.</li>
   <li>Valitun näkymän sisältö ja alareunassa START. START on joka näkymässä samassa&nbsp;paikassa.</li>
 </ul>
+<p>iPadissa ja matalanäyttöisessä iPhonessa paneeli avautuu korkeammalle, jotta siitä mahtuu näkyviin enemmän. Vähintään kymmenesosa näytöstä näyttää edelleen&nbsp;valon.</p>
 <p>Sulje paneeli napauttamalla START, napauttamalla × vasemmassa yläkulmassa tai tarttumalla paneelin yläreunan viivaan ja pyyhkäisemällä alas. Jokainen näistä tekee saman kuin&nbsp;START.</p>
 <p>Avaa paneeli valon ollessa päällä liu'uttamalla oikeassa yläkulmassa oleva himmeä kytkin kokonaan oikealle ja napauttamalla sitten EDIT. EDIT katoaa 3 sekunnin kuluttua. Valon tai osoitenäkymän napauttaminen ei avaa&nbsp;paneelia.</p>
 
@@ -98,21 +99,35 @@
 <p>Niiden alla pieni rivi kertoo, miten paneeli avataan. Osoitenäkymän napauttaminen ei tee mitään. Kun DMX on OFF, osoitenäkymää ei näytetä, vaan käsin asetettu valo&nbsp;syttyy.</p>
 
 <h2>CONTROL</h2>
-<p>CONTROLissa asetat kirkkauden ja värin, kun sytytät valon käsin. Siinä on kolme osaa: LIGHT, MACRO ja MEDIA. Asettamasi arvot tallentuvat ja ovat tallessa, kun avaat sovelluksen seuraavan kerran. Liukusäätimet eivät hyppää kosketuskohtaan, vaan liikkuvat yhtä paljon kuin&nbsp;sormesi.</p>
+<p>CONTROLissa asetat kirkkauden ja värin, kun sytytät valon käsin. Siinä on kolme osaa: LIGHT, MACRO ja MEDIA. Asettamasi arvot tallentuvat ja ovat tallessa, kun avaat sovelluksen seuraavan kerran. Liukusäätimet eivät hyppää kosketuskohtaan, vaan liikkuvat yhtä paljon kuin sormesi. MACRO-näkymän luettelo pysyy auki valinnan jälkeen, joten näet valon vaihtuvan ja voit jatkaa valitsemista. Sulje luettelo napauttamalla sen ulkopuolelta.</p>
 <p>LIGHT-näkymässä on:</p>
 <ul>
   <li><strong>Intensity</strong>: kirkkaus.</li>
-  <li><strong>WHITE ja COLOR</strong>: WHITE-tilassa valkoinen asetetaan Color Temperaturella, painikkeilla 2700, 3000, 3200, 4300, 5600 ja 6500 sekä Green / Magentalla. Green / Magentassa magenta on vasemmalla ja green oikealla, ja arvo on 0 lähellä keskikohtaa. COLOR-tilassa väri asetetaan Huella ja Saturationilla.</li>
+  <li><strong>WHITE ja COLOR</strong>: WHITE-tilassa valkoinen asetetaan Color Temperaturella, painikkeilla 2700, 3000, 3200, 4300, 5600 ja 6500 sekä Green / Magentalla. Green / Magentassa magenta on vasemmalla ja green oikealla, ja arvo on 0 lähellä keskikohtaa. COLOR-tilassa väri asetetaan Huella ja Saturationilla. Hue-liukusäätimen alla on kuusi väripainiketta: punainen, keltainen, vihreä, syaani, sininen ja magenta täydellä kylläisyydellä. Painike palaa vain niin kauan kuin väri on täsmälleen&nbsp;sama.</li>
   <li><strong>Back Light</strong>: takavalon kirkkaus. Laite, jossa ei ole takavaloa, ei näytä&nbsp;sitä.</li>
 </ul>
-<p>Kun kuvio näkyy, ORIGINAL korvaa WHITE-painikkeen. ORIGINAL on kuvion oma väri. Kun kuvio, kuva tai video näkyy, sen nimi ja STOP ilmestyvät LIGHT-näkymän yläosaan. STOP pysäyttää kuvion ja kuvan jättäen jäljelle vain LIGHT-näkymässä asetetun värin. Kuvioissa CANDLE, FIRE, CLOCK, BEACON, TRAFFIC LIGHT ja CROSSWALK LIGHT-näkymässä ei ole väriasetuksia: nämä kuviot näyttävät todellisia asioita, aina omissa väreissään.</p>
+<p>Kun kuvio näkyy, ORIGINAL korvaa WHITE-painikkeen. ORIGINAL on kuvion oma väri. Kun kuvio, kuva tai video näkyy, sen nimi ja STOP ilmestyvät LIGHT-näkymän yläosaan. STOP pysäyttää kuvion ja kuvan jättäen jäljelle vain LIGHT-näkymässä asetetun värin. Kuvioissa CANDLE, FIRE, CLOCK, BEACON, TRAFFIC LIGHT ja CROSSWALK LIGHT-näkymässä ei ole väriasetuksia: nämä kuviot näyttävät todellisia asioita, aina omissa väreissään. Sama koskee HIGHWAY-kuviota.</p>
 <p>MACRO-näkymässä on:</p>
 <ul>
-  <li><strong>Pattern</strong>: valitse kuvio luettelosta. SOLID ja 19 liikkuvaa kuviota, samat kuin Content kohdassa FX &amp; MEDIA alla. Esinettä näyttävät kuviot, kuten CANDLE ja CLOCK, ovat ensimmäisinä.</li>
-  <li><strong>Color Macro</strong>: valitse väri luettelosta. Se alkaa kuvion omilla värijoukoilla Original 1–6, jotka näkyvät nimillään. SOLID-kuviolla niitä ei ole. FROM LIGHT on LIGHT-näkymässä asetettu väri, ja sen jälkeen tulee 15 väriä. Värin muuttaminen LIGHT-näkymässä poistaa Color Macron värin. Kuvioissa CANDLE, FIRE, CLOCK ja BEACON tämän kohdan nimi on Type, kuvioissa TRAFFIC LIGHT ja CROSSWALK Country, ja luettelossa on vain niiden omat&nbsp;lajit.</li>
-  <li><strong>Speed, Amount ja Size</strong>: kuvion nopeus ja ulkonäkö. Kukin on nimetty sen mukaan, mitä se muuttaa nykyisessä kuviossa, esimerkiksi Flicker CANDLE-kuviossa. Se, joka ei vaikuta kuvioon, on himmennetty, ja kaikki kolme on himmennetty, kun kuvio on SOLID. Kuvioissa TRAFFIC LIGHT ja CROSSWALK Amount on Direction, ja siinä on painikkeet A&nbsp;ja&nbsp;B.</li>
+  <li><strong>Pattern</strong>: valitse kuvio luettelosta. SOLID ja 20 liikkuvaa kuviota, samat kuin Content kohdassa FX &amp; MEDIA alla. Esinettä näyttävät kuviot, kuten CANDLE ja CLOCK, ovat ensimmäisinä. FIRE on heti SOLID-kohdan&nbsp;alla.</li>
+  <li><strong>Color Macro</strong>: valitse väri luettelosta. Se alkaa kuvion omilla värijoukoilla Original 1–6, jotka näkyvät nimillään. SOLID-kuviolla niitä ei ole. FROM LIGHT on LIGHT-näkymässä asetettu väri, ja sen jälkeen tulee 15 väriä. Värin muuttaminen LIGHT-näkymässä poistaa Color Macron värin. Kuvioissa CANDLE, FIRE, CLOCK ja BEACON tämän kohdan nimi on Type, kuvioissa TRAFFIC LIGHT ja CROSSWALK Country, ja luettelossa on vain niiden omat lajit. HIGHWAY-kuviossa on sen sijaan kaksi luetteloa, Type ja Lamp (katso&nbsp;HIGHWAY).</li>
+  <li><strong>Intensity</strong>: sama kirkkaus kuin LIGHT-näkymässä. Se toimii myös kuvan tai videon&nbsp;näkyessä.</li>
+  <li><strong>Speed, Amount ja Size</strong>: kuvion nopeus ja ulkonäkö. Kukin on nimetty sen mukaan, mitä se muuttaa nykyisessä kuviossa, esimerkiksi Flicker CANDLE-kuviossa. Se, joka ei vaikuta kuvioon, on himmennetty, ja kaikki kolme on himmennetty, kun kuvio on SOLID. Kuvioissa TRAFFIC LIGHT ja CROSSWALK Amount on Direction, ja siinä on painikkeet A ja B. BEACON-, TRAFFIC LIGHT- ja CROSSWALK-kuvioissa Speed on viisi painiketta, 1–5, jotta useat puhelimet saa täsmälleen samaan nopeuteen. Alla oleva rivi kertoo, miten ne tahdistetaan.</li>
 </ul>
-<p>MEDIA-näkymässä Media valitsee kuvan tai videon hyllystä (katso Media). Luettelossa on Off ja vain ne numerot, joissa on jotain. Play, Pause ja Restart ohjaavat toistoa, ja jokainen Restartin napautus toistaa alusta uudelleen. Kun kuva tai video näkyy, LIGHT-näkymän väri ja koko MACRO on himmennetty, ja vain Intensity ja Back Light&nbsp;toimivat.</p>
+<p>Jokainen kuvio muistaa sille valitun Originalin tai lajin sekä Speed-, Amount- ja Size-arvonsa. Kun vaihdat toiseen kuvioon ja takaisin, kaikki on niin kuin&nbsp;jätit.</p>
+<p>MEDIA-näkymässä Media valitsee kuvan tai videon hyllystä (katso Media). Luettelossa on Off ja vain ne numerot, joissa on jotain. Play, Pause ja Restart ohjaavat toistoa, ja jokainen Restartin napautus toistaa alusta uudelleen. Kun kuva tai video näkyy, LIGHT-näkymän väri ja koko MACRO on himmennetty, ja vain Intensity ja Back Light toimivat. Aivan alhaalla Media-rivi avaa hyllyn samoin kuin SETUP-näkymässä.</p>
+
+<h2>HIGHWAY</h2>
+<p>HIGHWAY saa valon kulkemaan riviin asetettujen puhelinten yli kuin ohi lipuvat tien valot. Valopöytää tai verkkoa ei tarvita: jokainen puhelin laskee valon nykyisestä kellonajasta, joten samoin asetetut puhelimet pysyvät tahdissa. Vain Position vaihtelee puhelimesta toiseen.</p>
+<p>MACRO-näkymässä HIGHWAY-kuviossa on:</p>
+<ul>
+  <li><strong>Type</strong>: mikä kulkee ohi: Street, Tunnel tai&nbsp;Oncoming.</li>
+  <li><strong>Lamp</strong>: valon laji: Sodium tai LED kohteissa Street ja Tunnel, Halogen tai LED kohteessa Oncoming.</li>
+  <li><strong>Speed</strong>: viisi painiketta, 1–5. Jokainen on kaksi kertaa edellistä nopeampi. Arvolla 3 valo ohittaa 10 puhelinta sekunnissa.</li>
+  <li><strong>Position</strong>: tämän puhelimen paikka rivissä, 1–32. Käytä painikkeita − ja +, tai napauta numeroa ja valitse luettelosta.</li>
+  <li><strong>Spacing</strong>: viisi painiketta, 1–5, valosta seuraavaan olevalle välille: noin 3 puhelinta arvolla 1 ja 60 arvolla&nbsp;5.</li>
+</ul>
+<p>Aseta puhelimet riviin ja anna niille vasemmalta alkaen Position 1, 2, 3… Aseta kaikki muu samoin jokaiseen puhelimeen. Kun paneeli sulkeutuu, puhelin näyttää oman Positionsa isolla näytön keskellä 3 sekunnin ajan, joten voit tarkistaa järjestyksen. TRAFFIC LIGHT ja CROSSWALK näyttävät samalla tavalla A:n&nbsp;tai&nbsp;B:n.</p>
 
 <h2>SETUP</h2>
 <p>Ylhäältä alaspäin:</p>
@@ -188,7 +203,7 @@
     <tr><td>6</td><td>Green</td><td>0–100%</td></tr>
     <tr><td>7</td><td>Blue</td><td>0–100%</td></tr>
     <tr><td>8</td><td>Color Macro</td><td>0 Off · 5 Original 1 · 10 Original 2 · 15 Original 3 · 20 Original 4 · 25 Original 5 · 30 Original 6 · 50–124 15 colors, 5 each · Home 0</td></tr>
-    <tr><td>9</td><td>Content</td><td>0 SOLID · 5 GLINT · 10 SWEEP · 15 KALEIDO · 20 WATER · 25 FIRE · 30 TV · 35 AURORA · 40 PAPARAZZI · 45 POLICE · 50 SNOW GLOBE · 55 STRING LIGHTS · 60 MUSIC · 65 CLOCK · 70 LAVA LAMP · 75 CANDLE · 80 NEON · 85 BEACON · 90 TRAFFIC LIGHT · 95 CROSSWALK · Home 0</td></tr>
+    <tr><td>9</td><td>Content</td><td>0 SOLID · 5 GLINT · 10 SWEEP · 15 KALEIDO · 20 WATER · 25 FIRE · 30 TV · 35 AURORA · 40 PAPARAZZI · 45 POLICE · 50 SNOW GLOBE · 55 STRING LIGHTS · 60 MUSIC · 65 CLOCK · 70 LAVA LAMP · 75 CANDLE · 80 NEON · 85 BEACON · 90 TRAFFIC LIGHT · 95 CROSSWALK · 100 HIGHWAY · Home 0</td></tr>
     <tr><td>10</td><td>Speed</td><td>0 Slow · 128 Normal · 255 Fast · Home 128</td></tr>
     <tr><td>11</td><td>Amount</td><td>0–255 · Home 128</td></tr>
     <tr><td>12</td><td>Size</td><td>0–255 · Home 128</td></tr>
@@ -203,10 +218,11 @@
   </tbody>
 </table>
 <p>Näyttö rakennetaan mustan päälle: ensin Median valitsema kuva tai video, sitten sen päälle Contentin valitsema kuvio. Mix asettaa suhteen: arvolla 0 näet vain kuvan tai videon, arvolla 255 vain kuvion. Kun Media on 0 tai kyseisessä numerossa ei ole mitään, näkyy vain kuvio. Reserved 1 ja Reserved 2 ovat kanavia, jotka eivät tee&nbsp;mitään.</p>
-<p>Contentin ensimmäinen arvo, SOLID, täyttää näytön värillä. Oletusarvoilla FX &amp; MEDIA antaa saman valon kuin SCREEN RGB. Muut 19 ovat liikkuvia kuvioita: Speed asettaa niiden liikkeen nopeuden, ja Amount ja Size muuttavat niiden ulkonäköä. Content 100–255 on käyttämättömiä ja toimii kuten&nbsp;SOLID.</p>
-<p>Jokaisella kuviolla on omat värinsä, joten se toimii käyttökelpoisen näköisenä, vaikka et asettaisi väriä. Crossfade arvolla 0 näyttää kuvion omat värit ja arvolla 255 värin, joka tulee Redistä, Greenistä ja Bluesta. CANDLE, FIRE, CLOCK, BEACON, TRAFFIC LIGHT ja CROSSWALK näyttävät aina omat värinsä, missä Crossfade&nbsp;onkin.</p>
-<p>Color Macro on jaettu 5:n askeleisiin. Original 1–6 arvoilla 5–34 ovat kuvioon kuuluvia värijoukkoja. Arvosta 50 alkaen 5:n askelin tulevat nämä 15 väriä: 3200 K, 4300 K, 5600 K, Red, Orange, Amber, Yellow, Green, Cyan, Sky Blue, Blue, Deep Blue, Lavender, Magenta, Pink. Arvot 0–4, 35–49 ja 125–255 toimivat kuten Off. CANDLE, FIRE, CLOCK, BEACON, TRAFFIC LIGHT ja CROSSWALK eivät ota värejä: jollakin 15 väristä ne näyttävät Original 1:n. BEACON on aina Aviation Red. CONTROL-näkymässä Original 1–6 näkyvät nimillään, esimerkiksi CANDLE-kuviossa Single, Pair, Trio, Japanese, Tea Lights ja Candelabra sekä TRAFFIC LIGHT- ja CROSSWALK-kuvioissa Japan, USA, UK, Germany, France ja China. SETUPin Channels näyttää ne numeroina.</p>
+<p>Contentin ensimmäinen arvo, SOLID, täyttää näytön värillä. Oletusarvoilla FX &amp; MEDIA antaa saman valon kuin SCREEN RGB. Muut 20 ovat liikkuvia kuvioita: Speed asettaa niiden liikkeen nopeuden, ja Amount ja Size muuttavat niiden ulkonäköä. Content 105–255 on käyttämättömiä ja toimii kuten&nbsp;SOLID.</p>
+<p>Jokaisella kuviolla on omat värinsä, joten se toimii käyttökelpoisen näköisenä, vaikka et asettaisi väriä. Crossfade arvolla 0 näyttää kuvion omat värit ja arvolla 255 värin, joka tulee Redistä, Greenistä ja Bluesta. CANDLE, FIRE, CLOCK, BEACON, TRAFFIC LIGHT ja CROSSWALK näyttävät aina omat värinsä, missä Crossfade onkin. Niin myös&nbsp;HIGHWAY.</p>
+<p>Color Macro on jaettu 5:n askeleisiin. Original 1–6 arvoilla 5–34 ovat kuvioon kuuluvia värijoukkoja. Arvosta 50 alkaen 5:n askelin tulevat nämä 15 väriä: 3200 K, 4300 K, 5600 K, Red, Orange, Amber, Yellow, Green, Cyan, Sky Blue, Blue, Deep Blue, Lavender, Magenta, Pink. Arvot 0–4, 35–49 ja 125–255 toimivat kuten Off. CANDLE, FIRE, CLOCK, BEACON, TRAFFIC LIGHT ja CROSSWALK eivät ota värejä: jollakin 15 väristä ne näyttävät Original 1:n. BEACON on aina Aviation Red. CONTROL-näkymässä Original 1–6 näkyvät nimillään, esimerkiksi CANDLE-kuviossa Single, Pair, Trio, Japanese, Tea Lights ja Candelabra sekä TRAFFIC LIGHT- ja CROSSWALK-kuvioissa Japan, USA, UK, Germany, France ja China. SETUPin Channels näyttää ne numeroina. Myöskään HIGHWAY ei ota värejä. Sen Original 1–6 ovat sen Type ja Lamp: Street · Sodium, Street · LED, Tunnel · Sodium, Tunnel · LED, Oncoming · Halogen ja Oncoming&nbsp;·&nbsp;LED.</p>
 <p>Kuvioissa TRAFFIC LIGHT ja CROSSWALK Amount määrää suunnan: 128–255 on A ja 0–127 on B. A ja B kulkevat samaa kiertoa puolen kierron päässä toisistaan. Risteyksessä aseta yksi kummankin tien&nbsp;varteen.</p>
+<p>HIGHWAY-kuviossa Amount asettaa Positionin 8:n askelin: 0–7 on 1, 8–15 on 2 ja niin edelleen aina 248–255:een, joka on 32. Size asettaa Spacingin. Valopöydältä Speed ja Size ottavat minkä tahansa arvon, eivät vain viiden painikkeen&nbsp;arvoja.</p>
 <p>Kuvat ja videot säilyttävät omat värinsä. Color Temp siirtää niitä lämpimämmiksi tai kylmemmiksi, ja Screen Dimmer tummentaa niitä. Videot toistuvat ilman ääntä ja alkavat alusta, kun ne päättyvät. Playback toistaa tai pysäyttää videon. Restart palauttaa videon alkuun kerran sillä hetkellä, kun arvo siirtyy välille&nbsp;171–255.</p>
 
 <h2>SIMPLE FX</h2>
@@ -259,7 +275,7 @@
 <p>Valopöydässä Media-kanava valitsee numeron: 1–5 on 1, 6–10 on 2 ja niin edelleen, aina 251–255 eli 51. Tiedostot pysyvät tässä laitteessa, eikä niitä lähetetä minnekään.</p>
 
 <h2>Patchaus valopöydässä</h2>
-<p>Kanaussa patchaa tämä laite nimellä Kanau&nbsp;Lite samalla modella (<a href="manual-fi.html#patch">oppaan luku 03</a>). Kanau 1.3:n Kanau&nbsp;Litessä on samat kanavat kuin Kanau&nbsp;Lite 1.3:ssa. Kanau&nbsp;Lite 1.1:lle tehty valaisin toimii edelleen: 1.2:ssa lisätyt arvot olivat 1.1:ssä käyttämättömiä.</p>
+<p>Kanaussa patchaa tämä laite nimellä Kanau&nbsp;Lite samalla modella (<a href="manual-fi.html#patch">oppaan luku 03</a>). Kanau 1.4:n Kanau&nbsp;Litessä on samat kanavat kuin Kanau&nbsp;Lite 1.4:ssa. Kanau&nbsp;Lite 1.1:lle tehty valaisin toimii edelleen: 1.2:ssa lisätyt arvot olivat 1.1:ssä käyttämättömiä.</p>
 <p>Muissa valopöydissä tee valaisin, jonka kanavat ovat samassa järjestyksessä kuin SETUP-näkymän Channels-kohdassa, ja patchaa se samaan osoitteeseen. Jokainen kanava on 8-bittinen.</p>
 <p>Kanau&nbsp;Lite 1.0:aa vastaamaan patchatulla valaisimella on moden 14, 15, 18 ja 19 kohdalla eri määrä kanavia sekä erilaiset arvot Color Macrolle ja Contentille. Patchaa se uudelleen Kanaussa tai missä tahansa muussa valopöydässä.</p>
 <p><span style="white-space:nowrap">Art-Net</span>illä sovellus vastaa solmujen etsintään (ArtPoll) nimellä, kuten <code class="q">Kanau&nbsp;Lite · U1 · 001</code>. Valopöydässä, joka voi luetella solmut, etsi tätä nimeä sekä sen universumia ja osoitetta.</p>
