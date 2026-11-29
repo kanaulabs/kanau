@@ -11,9 +11,9 @@ I = kit.ICON_180
 GLOW = ['#d8d3ca', '#ffb53a', '#9fd3ab', '#f2b8c4', '#9dbdf0']
 MOD = 0.35
 THEMES = {
-    'light': dict(bg=[('0', '#e4e3e0'), ('0.55', '#c9c8c5'), ('1', '#a7a6a3')], text='#0b0b0c', sub='#2a2a2c',
+    'light': dict(bg=[('0', '#e4e3e0'), ('0.55', '#c9c8c5'), ('1', '#a7a6a3')], text='#050505', sub='#050505',
                   shadow=0.55, rim=0.22),
-    'dark':  dict(bg=[('0', '#3a3a3d'), ('0.45', '#1c1c1f'), ('1', '#0a0a0b')], text='#f4f3f0', sub='#cfcdc8',
+    'dark':  dict(bg=[('0', '#3a3a3d'), ('0.45', '#1c1c1f'), ('1', '#0a0a0b')], text='#f7f6f3', sub='#f7f6f3',
                   shadow=0.85, rim=0.16),
 }
 
