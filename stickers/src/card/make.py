@@ -2,7 +2,7 @@
 soft studio gradient, bold name top-left, QR card where a store badge would sit.
 python3 make.py <light|dark>"""
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kit'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kit'))
 import kit, cuteqr
 from kit import P, L, CAN
 from PIL import ImageFont
@@ -17,6 +17,16 @@ THEMES = {
                   shadow=0.5, rim=0.22),
     'dark':  dict(bg=[('0', '#3a3a3d'), ('0.45', '#1c1c1f'), ('1', '#0a0a0b')], text='#f7f6f3', sub='#f7f6f3',
                   shadow=0.85, rim=0.16),
+    'sand':  dict(bg=[('0', '#ece0ca'), ('0.55', '#d8c5a4'), ('1', '#bba383')], text='#050505', sub='#050505',
+                  shadow=0.5, rim=0.22),
+    'amber': dict(bg=[('0', '#fbe6c6'), ('0.55', '#f3cd96'), ('1', '#e0ac6a')], text='#050505', sub='#050505',
+                  shadow=0.5, rim=0.22),
+    'sage':  dict(bg=[('0', '#e6eadf'), ('0.55', '#d0d8c6'), ('1', '#adb9a2')], text='#050505', sub='#050505',
+                  shadow=0.5, rim=0.22),
+    'mist':  dict(bg=[('0', '#e7ecf1'), ('0.55', '#cfd8e1'), ('1', '#abb8c6')], text='#050505', sub='#050505',
+                  shadow=0.5, rim=0.22),
+    'blush': dict(bg=[('0', '#f5e5e1'), ('0.55', '#e8cdc7'), ('1', '#d1aca5')], text='#050505', sub='#050505',
+                  shadow=0.5, rim=0.22),
 }
 
 def text(x, top, cap, s, font, weight, fill, family):
