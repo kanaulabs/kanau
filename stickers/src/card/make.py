@@ -24,9 +24,18 @@ def text(x, top, cap, s, font, weight, fill, family):
     return (f'<text x="{P(x - x0 / 1000 * size):.3f}" y="{P(top + cap):.3f}" font-family="{family}" font-weight="{weight}" '
             f'font-size="{L(size):.3f}" fill="{fill}">{s}</text>'), (x1 - x0) / 1000 * size
 
-def build(theme):
+VARIANTS = {
+    'v1': dict(),
+    'v2': dict(sub='Light, as you imagined it.'),
+    'v3': dict(sub='思い描いた光を。', subfont='/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', subfam='Noto Sans CJK JP', subcap=2.3),
+    'v4': dict(qpos='bl', cx=51.5, cy=50.5),
+    'v5': dict(S=60.0, ang=-28, cx=40.0, cy=57.0, sub='Light, as you imagined it.'),
+}
+
+def build(theme, o=None):
+    o = o or {}
     t = THEMES[theme]
-    S = 54.0; ang = -16; cx, cy = 46.0, 53.0               # tile size, tilt, centre (mm)
+    S = o.get('S', 54.0); ang = o.get('ang', -16); cx, cy = o.get('cx', 46.0), o.get('cy', 53.0)               # tile size, tilt, centre (mm)
     ox, oy = cx - S / 2, cy - S / 2; k = S / 180; w = I['bar_w'] * k; r = S * I['corner_radius_ratio']
     rot = f'rotate({ang} {P(cx):.3f} {P(cy):.3f})'
     defs = kit.fader_defs('fd')
@@ -75,9 +84,12 @@ def build(theme):
     # type, top-left
     X = 5.6
     t1, wid = text(X, 6.2, 6.0, 'Kanau', '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf', 700, t['text'], 'Inter Display')
-    t2, _ = text(X, 14.6, 1.95, 'DMX Lighting Console', '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf', 600, t['sub'], 'Inter Display')
+    sub = o.get('sub', 'DMX Lighting Console')
+    t2, _ = text(X, 14.6, o.get('subcap', 1.95), sub, o.get('subfont', '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'), 600, t['sub'], o.get('subfam', 'Inter Display'))
+    if sub.endswith('.'):     # the brand's amber full stop, as on the website
+        t2 = t2.replace(sub + '</text>', sub[:-1] + '<tspan fill="#f4a424">.</tspan></text>')
     # QR card where a store badge would sit
-    C = 13.6; qx, qy = X, 19.6; rc = 2.6
+    C = 13.6; qx, qy = (X, 60 - 5.6 - 13.6) if o.get('qpos') == 'bl' else (X, 19.6); rc = 2.6
     art += (f'<rect x="{P(qx):.3f}" y="{P(qy):.3f}" width="{L(C):.3f}" height="{L(C):.3f}" rx="{L(rc):.3f}" fill="#000" '
             f'opacity="0.18" filter="url(#cardsh)" transform="translate(0 {L(0.5):.2f})"/>')
     art += f'<rect x="{P(qx):.3f}" y="{P(qy):.3f}" width="{L(C):.3f}" height="{L(C):.3f}" rx="{L(rc):.3f}" fill="#fbfaf7"/>'
@@ -86,7 +98,7 @@ def build(theme):
     return art, fg, defs
 
 if __name__ == '__main__':
-    v = sys.argv[1]; out = os.path.join(HERE, v); os.makedirs(out, exist_ok=True)
-    a, f, d = build(v)
+    v = sys.argv[1]; theme, _, var = v.partition('-'); out = os.path.join(HERE, v); os.makedirs(out, exist_ok=True)
+    a, f, d = build(theme, VARIANTS.get(var, {}))
     # text colours: dark text must be K, light text stays as is
     kit.save(out, a, f, d); print(v, kit.preview(out)['must_pass_all'])
