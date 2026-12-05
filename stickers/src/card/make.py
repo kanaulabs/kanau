@@ -13,6 +13,8 @@ MOD = 0.35
 THEMES = {
     'light': dict(bg=[('0', '#e4e3e0'), ('0.55', '#c9c8c5'), ('1', '#a7a6a3')], text='#050505', sub='#050505',
                   shadow=0.55, rim=0.22),
+    'cream': dict(bg=[('0', '#f3eee4'), ('0.55', '#e4dccc'), ('1', '#cdc2ad')], text='#050505', sub='#050505',
+                  shadow=0.5, rim=0.22),
     'dark':  dict(bg=[('0', '#3a3a3d'), ('0.45', '#1c1c1f'), ('1', '#0a0a0b')], text='#f7f6f3', sub='#f7f6f3',
                   shadow=0.85, rim=0.16),
 }
