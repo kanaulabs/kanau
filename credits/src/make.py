@@ -80,6 +80,47 @@ def D(fill='#fff', accent=None, trk=None):
     return f + t1 + t2, (-pad, top, x + max(w1, w2), top + S)
 DESIGNS = dict(A=A, B=B, C=C, D=D)
 
+FADER = [('#cfcbc3', '#a29e96'), ('#fcc04a', '#dc7f14'), ('#acd8b4', '#84bb92'), ('#f3c3cc', '#d99ba9'), ('#98b8e2', '#82a4d4')]
+GLOW = ['#d8d3ca', '#ffb53a', '#9fd3ab', '#f2b8c4', '#9dbdf0']
+def appicon(ox, oy, S, rim=True, uid='i'):
+    """the full-colour app icon, as the app draws it"""
+    k = S / 180; w = ICON['bar_w'] * k; r = S * ICON['r']
+    d = '<defs>' + ''.join(f'<linearGradient id="{uid}f{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>' for i, (a, b) in enumerate(FADER))
+    d += (f'<linearGradient id="{uid}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17171b"/><stop offset="1" stop-color="#09090b"/></linearGradient>'
+          f'<clipPath id="{uid}c"><rect x="{ox:.2f}" y="{oy:.2f}" width="{S:.2f}" height="{S:.2f}" rx="{r:.2f}"/></clipPath>')
+    for i in range(5):
+        sd = S * (0.027 if i == 1 else 0.018)
+        d += f'<filter id="{uid}g{i}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="{sd:.2f}"/></filter>'
+    d += '</defs>'
+    o = d + f'<rect x="{ox:.2f}" y="{oy:.2f}" width="{S:.2f}" height="{S:.2f}" rx="{r:.2f}" fill="url(#{uid}t)"/><g clip-path="url(#{uid}c)">'
+    for i in range(5):
+        x = ox + ICON['bar_x'][i] * k; t0 = oy + ICON['track_top'] * k; b = oy + ICON['track_bottom'] * k
+        o += f'<rect x="{x:.2f}" y="{t0:.2f}" width="{w:.2f}" height="{b-t0:.2f}" rx="{w/2:.2f}" fill="#1c1c21"/>'
+    for i in range(5):
+        x = ox + ICON['bar_x'][i] * k; t = oy + ICON['bar_top'][i] * k; b = oy + ICON['track_bottom'] * k
+        o += f'<rect x="{x:.2f}" y="{t:.2f}" width="{w:.2f}" height="{b-t:.2f}" rx="{w/2:.2f}" fill="{GLOW[i]}" opacity="{0.75 if i == 1 else 0.42}" filter="url(#{uid}g{i})"/>'
+    for i in range(5):
+        x = ox + ICON['bar_x'][i] * k; t = oy + ICON['bar_top'][i] * k; b = oy + ICON['track_bottom'] * k
+        o += f'<rect x="{x:.2f}" y="{t:.2f}" width="{w:.2f}" height="{b-t:.2f}" rx="{w/2:.2f}" fill="url(#{uid}f{i})"/>'
+    o += '</g>'
+    if rim:   # a hairline so the dark tile still has an edge on a black frame
+        o += f'<rect x="{ox+S*0.004:.2f}" y="{oy+S*0.004:.2f}" width="{S*0.992:.2f}" height="{S*0.992:.2f}" rx="{r:.2f}" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="{S*0.008:.2f}"/>'
+    return o
+
+def E(fill='#fff', accent=None, trk=None):
+    """full-colour app icon + Kanau Labs, side by side"""
+    S = 150; ic = appicon(0, 0, S, rim=(fill == '#fff')); x = S + 48; mid = S / 2
+    t1, w1 = text('Kanau Labs', x, mid + 8, 64, 'Bold', -0.01, fill)
+    t2, w2 = text('LLC', x, mid + 58, 28, 'SemiBold', 0.3, fill)
+    return ic + t1 + t2, (0, 0, x + max(w1, w2), S)
+def F(fill='#fff', accent=None, trk=None):
+    """full-colour app icon over KANAU LABS, centred"""
+    S = 170; ic = appicon(0, 0, S, rim=(fill == '#fff'))
+    t1, w1 = text('KANAU LABS', S / 2, S + 92, 46, 'SemiBold', 0.24, fill, 'c')
+    t2, w2 = text('LLC', S / 2, S + 150, 27, 'SemiBold', 0.45, fill, 'c')
+    W = max(w1, S); return ic + t1 + t2, (S / 2 - W / 2, 0, S / 2 + W / 2, S + 150)
+DESIGNS.update(E=E, F=F)
+
 def svg(body, bb, pad, bg=None, W=None, H=None, scale=1.0):
     x0, y0, x1, y1 = bb; w, h = x1 - x0, y1 - y0
     if W:   # place centred in a frame of W x H, logo width = scale * W
@@ -97,15 +138,15 @@ def png(svgfile, out, width, transparent=True):
     await p.screenshot({{path:'{out}',omitBackground:{str(transparent).lower()},clip:{{x:0,y:0,width:W,height:H}}}});await b.close();}})();"""
     subprocess.run(['node', '-e', js], check=True, cwd=HERE)
 
-NAMES = dict(A='horizontal', B='stacked', C='wordmark', D='tile')
+NAMES = dict(A='horizontal', B='stacked', C='wordmark', D='tile', E='appicon-horizontal', F='appicon-stacked')
 INKS = dict(white=('#fff', None, 'rgba(255,255,255,0.22)'), color=('#fff', AMBER, 'rgba(255,255,255,0.22)'),
             black=('#000', None, 'rgba(0,0,0,0.18)'))
-SCALE = dict(A=0.42, B=0.26, C=0.36, D=0.42)
+SCALE = dict(A=0.42, B=0.26, C=0.36, D=0.42, E=0.42, F=0.24)
 
 def mock(n, ink, out):
     """a frame from a scrolling end roll, 1920x1080, logo at a typical company-card size"""
     fill, acc, trk = INKS[ink]; b, bb = DESIGNS[n](fill, acc, trk)
-    x0, y0, x1, y1 = bb; lw = {'A': 330, 'B': 210, 'C': 270, 'D': 330}[n]; s = lw / (x1 - x0)
+    x0, y0, x1, y1 = bb; lw = {'A': 330, 'B': 210, 'C': 270, 'D': 330, 'E': 330, 'F': 200}[n]; s = lw / (x1 - x0)
     cy = 560; tx = 960 - (x0 + (x1 - x0) / 2) * s; ty = cy - (y0 + (y1 - y0) / 2) * s
     jp = "font-family='Noto Sans CJK JP' fill='#e8e8e8'"
     rows = [(150, '撮影', '○○ ○○'), (196, '照明', '○○ ○○'), (242, '録音', '○○ ○○'), (288, '美術', '○○ ○○')]
@@ -120,7 +161,7 @@ if __name__ == '__main__':
     R = sys.argv[1]; os.makedirs(R, exist_ok=True); jobs = []
     for n in DESIGNS:
         for ink, (fill, acc, trk) in INKS.items():
-            if n == 'B' and False: pass
+            if n in 'EF' and ink == 'color': continue
             b, bb = DESIGNS[n](fill, acc, trk); base = f'{R}/kanau-labs-{n}-{NAMES[n]}-{ink}'
             pad = (bb[3] - bb[1]) * 0.25
             open(base + '.svg', 'w').write(svg(b, bb, pad)); jobs.append((base + '.svg', base + '.png', 4000, True))
