@@ -42,7 +42,7 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css?v=20261112e">
+<link rel="stylesheet" href="home.css?v=20261213a">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -71,9 +71,14 @@
   <section class="made">
     <h2>來自現場。</h2>
     <div>
-      <p>Kanau 由一位現役燈光師<span class="nw">和一位軟體開發者共同開發。</span></p>
+      <p>Kanau 由一位現役燈光師和一位軟體<span class="nw">開發者共同開發。</span></p>
       <dl class="feats"><div><dt>BATTERY&nbsp;SAVE</dt><dd>拍攝空檔等待的時候，只調暗你選中的燈。</dd></div><div><dt>Strap&nbsp;Lock</dt><dd>iPhone 掛在脖子上時，鎖定螢幕。</dd></div><div><dt>TILT</dt><dd>傾斜 iPhone，就能改變亮度。</dd></div></dl>
     </div>
+  </section>
+
+  <section class="film">
+    <button class="play" type="button" data-yt="GiSZh-TFGJI" aria-label="播放影片「Why Kanau」"><img src="https://i.ytimg.com/vi/GiSZh-TFGJI/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40"/><path d="M33 26 L56 40 L33 54 Z"/></svg></button>
+    <div class="connl"><a href="https://www.youtube.com/watch?v=M_A8e3YFE7M" rel="noopener">觀看 5 分鐘入門</a></div>
   </section>
 
   <section class="lines">
@@ -143,5 +148,6 @@
   </footer>
 </div>
 <script src="jbreak.js?v=20261031f"></script>
+<script>document.querySelectorAll(".film .play").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title="Why Kanau";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f);});});</script>
 </body>
 </html>

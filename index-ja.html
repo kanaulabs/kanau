@@ -42,7 +42,7 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css?v=20261112e">
+<link rel="stylesheet" href="home.css?v=20261213a">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -71,9 +71,14 @@
   <section class="made">
     <h2><span class="w"><span class="w">撮影の</span><span class="w">現場から。</span></span></h2>
     <div>
-      <p><span class="w">Kanau は、</span><span class="w">現役の</span><span class="w">照明技師と</span><span class="ph"><span class="w">ソフトウェア開発者が</span><span class="w">共同開発した</span><span class="w">アプリです。</span></span></p>
+      <p><span class="w">Kanau は、</span><span class="w"><span class="w">現役の</span><span class="w">照明技師と</span></span><span class="w">ソフトウェア開発者が</span><span class="w"><span class="w">共同開発した</span><span class="w">アプリです。</span></span></p>
       <dl class="feats"><div><dt>BATTERY&nbsp;SAVE</dt><dd><span class="w"><span class="w">撮影の</span><span class="w">待ち時間に、</span></span><span class="w"><span class="w">選んだ</span><span class="w">灯体だけを</span></span><span class="w">暗くします。</span></dd></div><div><dt>Strap&nbsp;Lock</dt><dd><span class="w">iPhone を</span><span class="w">首から</span><span class="w"><span class="w">下げている</span><span class="w">間、</span></span><span class="w">画面を</span><span class="w">ロックします。</span></dd></div><div><dt>TILT</dt><dd><span class="w">iPhone を</span><span class="w">傾けて、</span><span class="w">明るさを</span><span class="w">変えます。</span></dd></div></dl>
     </div>
+  </section>
+
+  <section class="film">
+    <button class="play" type="button" data-yt="GiSZh-TFGJI" aria-label="動画「Why Kanau」を再生"><img src="https://i.ytimg.com/vi/GiSZh-TFGJI/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40"/><path d="M33 26 L56 40 L33 54 Z"/></svg></button>
+    <div class="connl"><a href="https://www.youtube.com/watch?v=M_A8e3YFE7M" rel="noopener">5 分の使い方を見る</a></div>
   </section>
 
   <section class="lines">
@@ -143,5 +148,6 @@
   </footer>
 </div>
 <script src="jbreak.js?v=20261031f"></script>
+<script>document.querySelectorAll(".film .play").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title="Why Kanau";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f);});});</script>
 </body>
 </html>

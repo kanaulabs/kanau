@@ -42,7 +42,7 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css?v=20261112e">
+<link rel="stylesheet" href="home.css?v=20261213a">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -74,6 +74,11 @@
       <p>O Kanau é desenvolvido em conjunto por um gaffer em atividade e um desenvolvedor de&nbsp;software.</p>
       <dl class="feats"><div><dt>BATTERY&nbsp;SAVE</dt><dd>Na espera entre takes, escurece só as luzes que você escolher.</dd></div><div><dt>Strap&nbsp;Lock</dt><dd>Trava a tela enquanto o iPhone fica pendurado no seu pescoço.</dd></div><div><dt>TILT</dt><dd>Incline o iPhone para mudar o brilho.</dd></div></dl>
     </div>
+  </section>
+
+  <section class="film">
+    <button class="play" type="button" data-yt="GiSZh-TFGJI" aria-label="Reproduzir o vídeo “Why Kanau”"><img src="https://i.ytimg.com/vi/GiSZh-TFGJI/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40"/><path d="M33 26 L56 40 L33 54 Z"/></svg></button>
+    <div class="connl"><a href="https://www.youtube.com/watch?v=M_A8e3YFE7M" rel="noopener">Ver o básico em 5&nbsp;minutos</a></div>
   </section>
 
   <section class="lines">
@@ -143,5 +148,6 @@
   </footer>
 </div>
 <script src="jbreak.js?v=20261031f"></script>
+<script>document.querySelectorAll(".film .play").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title="Why Kanau";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f);});});</script>
 </body>
 </html>
