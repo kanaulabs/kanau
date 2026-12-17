@@ -1,0 +1,4 @@
+Scripts that produced the final set (Sora lettering), kept for the record.
+They were run from a scratch directory and still carry its absolute paths,
+and they need the Sora 500/600 font files (OFL-1.1, @fontsource/sora) converted to TTF.
+Run order: set3.py, then set4.py. They import ../make.py.
