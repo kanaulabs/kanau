@@ -1,0 +1,158 @@
+/* 「5 分でわかる Kanau」(2026-12-19、2026-12-25 に組み直し)。theme.css の上に重ねる。この頁だけが読む。
+   動画は iPhone の画面の録画(縦 540×1174)。電話の縁はトップの .shot と同じ色と影。
+   頭(.sitenav)・題・本文の左端を 1 本に揃える —— 前は題が 20px 外へ出ていた。 */
+.start { --phone: 250px; }
+
+/* 携帯より広い画面では、頭と同じ幅(1016px まで)を使う。題も同じ左端から始める。
+   641〜899px の間(縦の iPad、細い窓)だけ、頭の印と 40px ずれていた(2026-12-25) */
+@media (min-width: 641px) {
+  .hero, .start { width: min(1016px, calc(100vw - 64px)); margin-inline: calc(50% - min(1016px, 100vw - 64px) / 2); }
+}
+.hero { margin-bottom: 1.4rem; }
+
+.start h2.part, .start .screen h2 { font-size: 1.75rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 0.7rem; }
+.start h3 { color: var(--ink); font-size: 1.3rem; font-weight: 500; line-height: 1.4; margin: 0; }
+.start p { margin: 0; }
+.start .lead { font-size: 1.12rem; line-height: 1.8; color: var(--sub); max-width: 38em; }
+.start .sublead { color: var(--sub); max-width: 38em; }
+.start .sublead + ol.do { margin-top: 1.1rem; }
+.start section { scroll-margin-top: 24px; }
+
+/* 目次の 1 行(theme.css の nav a は説明書の章の札なので、地と余白を外す)。押せる丈は 44px */
+.start .toc { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0.9rem 0 0; }
+.start .toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; color: var(--amberInk); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.start .toc a:hover { background: none; text-decoration: underline; }
+
+/* 始める前に */
+.ready { margin: 1rem 0 0; padding-inline-start: 1.1rem; color: var(--sub); max-width: 38em; }
+.ready li { margin: 0.3rem 0; }
+
+/* 電話の縁。中の画面は角まで黒い */
+.phone { position: relative; width: 100%; border: 6px solid #141417; border-radius: 34px; overflow: hidden; background: #0b0b0f;
+  box-shadow: 0 28px 56px -18px rgba(27,27,31,.28), 0 8px 20px -8px rgba(27,27,31,.12); }
+.phone img, .phone video { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1174; }
+.phone video { cursor: pointer; }
+.clip { margin: 0; width: var(--phone); max-width: 100%; }
+
+/* 動画の下の鍵(0.5× / 1× / 再生・一時停止)。押している速さだけ琥珀 */
+.speed { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.speed button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 999px; background: transparent;
+  color: var(--sub); font: inherit; font-size: 0.85rem; line-height: 1.2; font-variant-numeric: tabular-nums; cursor: pointer; }
+.speed button:hover { color: var(--ink); border-color: var(--mute); }
+.speed button[aria-pressed="true"] { border-color: var(--amberInk); color: var(--amberInk); font-weight: 600; }
+.speed .pp { flex: 1 1 auto; max-width: 9em; }
+.start :focus-visible { outline: 2px solid var(--amberInk); outline-offset: 3px; border-radius: 8px; }
+.speed button:focus-visible { border-radius: 999px; }
+
+/* 手順と、その後の 1 行(こうなります / 戻すには / 要る物) */
+.start .do { margin: 0; }
+.start ol.do { padding-inline-start: 1.5em; }
+.start ol.do li { margin: 0.35rem 0; padding-inline-start: 0.2em; }
+.start ol.do li::marker { color: var(--amberInk); font-variant-numeric: tabular-nums; }
+.start .nts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.55rem 1.1em; margin: 1.1rem 0 0; color: var(--sub); font-size: 0.95rem; }
+.start .nts dt { color: var(--mute); font-size: 0.85rem; font-weight: 600; line-height: 2; }
+.start .nts dd { margin: 0; }
+.start dd { text-wrap: pretty; }   /* 本文の段落(theme.css の p・li)と同じ折り方 */
+.start .more { display: inline-block; margin-top: 0.4rem; padding: 0.6rem 0; color: var(--amberInk); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.start .more:hover { text-decoration: underline; }
+
+/* 画面の見方。番号の印は電話の右の縁に、段の高さで付ける */
+.screen { margin-top: 3.75rem; }
+.map { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 4rem; align-items: start; margin-top: 1.75rem; }
+.map figure { position: relative; margin: 0; }
+/* 説明の一覧は絵より長い。読んでいる間、番号の付いた絵が画面から出ないように留める */
+@media (min-width: 641px) { .map figure { position: sticky; top: 24px; } }
+.map .pin, .map ol.pins b { min-width: 1.5rem; height: 1.5rem; border-radius: 999px; background: #141417; color: #fff;
+  font: 600 0.82rem/1.5rem Manrope, -apple-system, sans-serif; font-variant-numeric: tabular-nums; text-align: center; }
+.map .pin { position: absolute; left: calc(100% + 5px); top: calc(6px + (100% - 12px) * var(--y) / 100); transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; }
+.map ol.pins { list-style: none; margin: 0; padding: 0; }
+.map ol.pins li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0 1rem; margin: 0; padding: 0.62rem 0; border-bottom: 1px solid var(--rule); }
+.map ol.pins li:first-child { border-top: 1px solid var(--rule); }
+.map ol.pins b { margin-top: 0.1em; }
+.map ol.pins strong { font-weight: 600; }
+.map ol.pins p { margin: 0.1rem 0 0; color: var(--sub); font-size: 0.95rem; }
+.map .ipad { margin-top: 1rem; color: var(--sub); font-size: 0.95rem; }
+
+/* 5 分の本筋 */
+.main { margin-top: 5rem; }
+.step { display: grid; grid-template-columns: var(--phone) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 3.5rem; row-gap: 0.9rem;
+  padding: 2.5rem 0; border-top: 1px solid var(--rule); }
+.main .part + .step { margin-top: 1rem; }
+.step .clip { grid-column: 1; grid-row: 1 / span 3; }
+.step h3 { grid-column: 2; grid-row: 1; padding-top: 1.75rem; font-size: 1.45rem; }
+.step .tx { grid-column: 2; grid-row: 2; max-width: 34em; }
+.main .end { padding-top: 1.75rem; border-top: 1px solid var(--rule); color: var(--sub); }
+.step .n { display: inline-block; min-width: 1.5em; color: var(--amberInk); font-weight: 300; font-variant-numeric: tabular-nums; }
+
+/* 便利な機能 —— 閉じた姿だけで一覧として読める(左に名前、右に「こんなときに」)。トップの「撮影の現場から。」と同じ組み */
+.handy { margin-top: 4.5rem; }
+.hg { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 3rem; margin-top: 2.5rem; }
+.hg > h3 { grid-column: 1; grid-row: 1 / span 40; padding-top: 0.95rem; font-weight: 400; font-size: 1.15rem; }
+.hg > details { grid-column: 2; border-bottom: 1px solid var(--rule); scroll-margin-top: 24px; }
+.hg > h3 + details { border-top: 1px solid var(--rule); }
+.hg summary { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 1.25rem; gap: 0 1.25rem; align-items: baseline; padding: 0.95rem 0; cursor: pointer; list-style: none; }
+.hg summary::-webkit-details-marker { display: none; }
+.hg summary::after { content: ""; width: 0.5rem; height: 0.5rem; border-right: 1.5px solid var(--mute); border-bottom: 1.5px solid var(--mute);
+  transform: rotate(45deg); justify-self: end; align-self: center; margin-top: -0.25rem; transition: transform .18s ease; }
+.hg details[open] summary::after { transform: rotate(-135deg); margin-top: 0.2rem; }
+.hg summary:hover .nm { color: var(--amberInk); }
+.hg .nm { font-weight: 600; text-wrap: balance; }   /* 「Scene name and fade|time」と 1 語だけ落ちた */
+.hg .nm code { background: none; padding: 0; color: inherit; font: inherit; }
+.hg .wh { color: var(--sub); font-size: 0.97rem; text-wrap: balance; }
+.hg .in { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2.25rem; align-items: start; padding: 0.75rem 0 2.25rem; }
+.hg .in .clip { width: 220px; }
+.hg .in .tx { padding-top: 1rem; }
+.hg .in.noclip { grid-template-columns: 1fr; padding-top: 0; }
+.hg .in.noclip .tx { padding-top: 0; }
+
+/* うまくいかないとき */
+.trouble { margin-top: 5rem; }
+.trouble dl { margin: 1.25rem 0 0; }
+.trouble dl > div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.25rem 3rem; padding: 0.95rem 0; border-top: 1px solid var(--rule); }
+.trouble dl > div:last-child { border-bottom: 1px solid var(--rule); }
+.trouble dt { font-weight: 600; text-wrap: balance; }
+.trouble dd { margin: 0; color: var(--sub); }
+.trouble .more { display: table; margin: 0; padding: 0.35rem 0; }
+.trouble dl > div[id] { scroll-margin-top: 24px; }
+.trouble ol.do { margin: 0 0 0.5rem; }
+.trouble ol.do li:first-child { margin-top: 0; }
+
+/* 自分の灯体へ */
+.own { margin-top: 5rem; }
+.own .do { max-width: 40em; }
+.own .warn { margin-top: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--amber); color: var(--sub); max-width: 40em; }
+.own .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
+.own .links a { padding: 0.6rem 1.15rem; border: 1px solid var(--edge); border-radius: 999px; background: none; color: var(--ink); font-size: 0.95rem; text-decoration: none; }
+.own .links a:hover { background: var(--soft); border-color: transparent; }
+
+@media (max-width: 939px) {   /* 900px ちょうどでは、開いた機能の説明の欄が 13 字ほどになり、語の途中で折れた */
+  .map { grid-template-columns: 240px minmax(0, 1fr); gap: 2rem; }
+  .step { column-gap: 2.25rem; }
+  .hg { grid-template-columns: minmax(0, 1fr); margin-top: 2.25rem; }
+  .hg > h3 { grid-row: auto; padding: 0 0 0.75rem; }
+  .hg > details { grid-column: 1; }
+  .trouble dl > div { grid-template-columns: minmax(0, 1fr); }
+}
+/* 携帯: 見出し → 動画 → 手順の順に 1 列。動画は真ん中 */
+@media (max-width: 640px) {
+  .start { --phone: 200px; }   /* 動画と、その下の 1 つ目の手順が 1 画面に入る幅 */
+  .start h2.part, .start .screen h2 { font-size: 1.5rem; }
+  .screen { margin-top: 3rem; }
+  .map { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+  .map figure { width: 260px; max-width: 100%; margin: 0 auto; }
+  .main, .handy, .trouble, .own { margin-top: 3.75rem; }
+  .step { display: block; padding: 1.75rem 0 2rem; }
+  .step h3 { padding-top: 0; margin-bottom: 1.1rem; font-size: 1.3rem; }
+  .step .clip, .hg .in .clip { width: var(--phone); margin: 0 auto 1.25rem; }
+  .hg summary { grid-template-columns: minmax(0, 1fr) 1.25rem; gap: 0.1rem 1rem; padding: 0.8rem 0; }
+  .hg .wh { grid-column: 1; grid-row: 2; font-size: 0.92rem; }
+  .hg summary::after { grid-column: 2; grid-row: 1 / span 2; }
+  .hg .in { display: block; padding: 0.5rem 0 1.75rem; }
+  .hg .in .tx { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hg summary::after { transition: none; } }
+@media print {
+  .speed, .sitenav, .own .links { display: none; }
+  .step, .hg .in { break-inside: avoid; }
+  .phone { box-shadow: none; }
+}

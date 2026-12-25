@@ -445,6 +445,9 @@ a.xref { white-space: nowrap; }
 
 code, pre, .ver { unicode-bidi: isolate; }
 [dir="rtl"] code, [dir="rtl"] pre { direction: ltr; text-align: start; }
+[dir="rtl"] code[dir="rtl"] { direction: rtl; }
+/* 折らないリンクが行の端に来ると、Safari は右から左の行で折り所を見落とす。向きを独立させると折れる */
+[dir="rtl"] a.xref { unicode-bidi: isolate; }
 
 figure.shot .wrap { direction: ltr; }
 
@@ -565,10 +568,11 @@ body:lang(zh-Hant) { font-family: "Manrope", -apple-system, BlinkMacSystemFont, 
 @media (max-width: 400px) { .stickybar .lang select { max-width: 5.4rem; } }   /* nl の「Handleiding・Problemen」で 4px はみ出した */
 @media (max-width: 300px) { .stickybar .lang select { max-width: 4.6rem; } .stickybar { gap: 0.25rem; } }
 
-/* 日本語は jbreak.js が文節の間に <wbr> を置き、html に .jb を付ける。付いたら字の間では折らない ——
+/* 日本語は jbreak.js が文節の間に「折ってよい」の印(.zw)を置き、html に .jb を付ける。付いたら字の間では折らない ——
    Chrome の auto-phrase と Safari の字の間の折り返しを揃える(2026-10-31)。入らない長さの文節だけは枠の端で折る */
 html.jb.jb.jb.jb body, html.jb.jb.jb.jb body * { word-break: keep-all; overflow-wrap: break-word; }   /* :lang(ja) .chap .d の auto-phrase(0,3,0)より強く —— 混ざると Chrome だけ「割り|当て」と割れた */
 html.jb.jb.jb.jb code, html.jb.jb.jb.jb pre { word-break: normal; }
+html.jb.jb.jb.jb code.q { word-break: keep-all; }   /* 画面の文の長い引用は、jbreak.js が本文と同じに文節で折る */
 th, .chap b, .door b { text-wrap: balance; }
 /* 長い語(フィンランド語・ドイツ語)は表の升の中で音節で折る。折れないと 3 列の表が画面の 1.3 倍に広がった */
 /* 英語では「show-ing」「Moni-tor」と短い語まで割れたので、長い複合語の言語だけ、10 字以上の語だけを割る */

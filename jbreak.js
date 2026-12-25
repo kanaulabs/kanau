@@ -6,7 +6,7 @@
      - ひらがなだけの語(助詞・送り仮名・「いる」「する」)は前に付ける。ただし前が句読点・空白・行頭なら付けない
      - 句読点・閉じ括弧・長音・小さい字は前に付ける。開き括弧と「お」「ご」は後ろに付ける
      - 英字の後の空白に助詞が続くとき(「Monitor の」)、その空白は折らない空白(U+00A0)にする
-     - 辞書が 2 つに割る 1 語は戻す(2026-12-25): 「外し|方」「書き|込まれます」、数の範囲「1〜|40」、数と単位「1 | ピクセル」「10 分の | 1」
+     - 辞書が 2 つに割る 1 語は戻す(2026-12-25): 「外し|方」「書き|込まれます」、数の範囲「1〜|40」、数と単位「1 | ピクセル」「10 分の | 1」「10 | 本並べて」
      - 最後の文節が 3 字以下なら前に付ける(「寄る」だけが次の行に落ちない)
    見張りは docs/site-check/改行チェック.swift(Safari の WebKit)と 改行チェック.js(Chrome)。 */
 (function () {
@@ -14,7 +14,7 @@
   var lang = (root.lang || '').toLowerCase();
   var SKIP = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, SELECT: 1, OPTION: 1, TEXTAREA: 1, INPUT: 1, svg: 1, SVG: 1 };
   // 空白で折る言語(韓国語・英語・ほか)は、表の升や見出しの最後の 1〜3 字の語(「오른쪽 | 위」「per | sé」「anfitrião | faz」)だけを前に付ける
-  if (!/^(ja|zh)/.test(lang)) { glueLastWord(); return; }
+  if (!/^(ja|zh)/.test(lang)) { keepNames(); glueLastWord(); return; }
   var ZH = /^zh/.test(lang);
   if (!(ZH || /^ja/.test(lang)) || !window.Intl || !Intl.Segmenter) return;
   var seg = new Intl.Segmenter(ZH ? lang : 'ja', { granularity: 'word' });
@@ -28,6 +28,9 @@
   // 助詞の「に」「で」「より」「だけ」と、「開いて」の「て」は入れない(「ときに|出る」「3 秒だけ|出る」は 2 語)
   var STEM = /(?:[㐀-鿿々][いきしちひみりぎじびえけせてめれげべ]|[㐀-鿿々][ぁ-ん][いきしちみりぎびえけせめれげべ])$/;
   var SECOND = /^[込出直替換戻続始終合付取切返過分抜消止残比継忘当]/;
+
+  // 数の後の空白に続く、数える言葉。辞書は「本並べ」「台以上」「台灯」のように後ろの語とつないで返すので、頭だけを見る(2026-12-25、「10 | 本並べているとき」)
+  var COUNT = ZH ? /^(?:英寸|位元|分钟|分鐘|通道|[台個个秒次倍條条頁页章行列組组種种張张盞盏號号步級级度天格])/ : /^[割秒本回台枚倍色日度分個章番点行列人時週刻]/;
 
   function width(s) { var n = 0; for (var i = 0; i < s.length; i++) n += s.charCodeAt(i) < 0x2e80 ? 0.55 : 1; return n; }
 
@@ -57,6 +60,7 @@
         var back = cur === undefined ? (before || '') : cur.slice(-1);
         if ((HIRA.test(nx) && back && !/\s/.test(back) && (!CJK.test(back) || /[＋－−×＝]/.test(back))) ||
             (nx.length === 1 && CJK.test(nx) && /[0-9]$/.test(back)) ||
+            (/[0-9]$/.test(back) && COUNT.test(nx)) ||
             (!ZH && /[0-9][\s\u00a0]?分の$/.test(cur || '') && /^[0-9]/.test(nx)) ||   // 「10 分の 1」
             (!ZH && /[0-9]$/.test(back) && ((KATA.test(nx) && nx.length <= 5) || (KANJI.test(nx) && nx.length === 2))) ||   // 「1 ピクセル」「2 種類」
             (nx.length === 1 && !/[A-Za-z0-9\u3040-\u30ff\u3400-\u9fff]/.test(nx) && i === parts.length - 2)) {   // 最後の記号 1 つ(「或 ⏻」)
@@ -72,17 +76,20 @@
         (ZH && s.length === 1 && KANJI.test(s) && KANJI.test(cur.slice(-1)) && width(cur) < 6) ||
         (!ZH && STEM.test(cur) && !/(より|だけ)$/.test(cur) && (s === '方' || SECOND.test(s)) && (!fine || width(cur + s) <= 6)) ||
         (/[0-9][〜~]$/.test(cur) && /^[0-9]/.test(s)) ||
+        (!fine && /^[0-9]$/.test(s) && /(^|[^0-9])[0-9][、，]$/.test(cur) && width(cur) < 6) ||   // 数え下ろし「3、2、1」
         HEAD.test(cur));
       // 閉じ括弧の後の助詞(「機種)の」「」の」)は、Chrome が括弧の後で折るので語をつなぐ字(U+2060)を挟む
       // 「1〜64」も同じ(Chrome は「〜」の後で折る)
-      if (attach) out[out.length - 1] = cur + ((/[)）」』\]]$/.test(cur) && HIRA.test(s)) || (/[0-9][〜~]$/.test(cur) && /^[0-9]/.test(s)) ? '\u2060' : '') + s; else out.push(s);
+      if (attach) out[out.length - 1] = cur + ((/[)）」』\]]$/.test(cur) && HIRA.test(s)) || (/[0-9][〜~、，]$/.test(cur) && /^[0-9]/.test(s)) ? '\u2060' : '') + s; else out.push(s);
       prev = 'word';
     }
     // 最後の短い文節を 1 行に残さない
     var k = out.length - 1;
     while (k > 0 && /^\s+$/.test(out[k])) k--;
-    if (k > 0 && width(out[k].replace(/[、。！？」』）\s]/g, '')) <= 3 && !/^\s+$/.test(out[k - 1])) {
+    // 表の升の最後の開き括弧(「255.255.255.255(」の次に <span>Art-Net</span> が続く)は、前に付けず、括弧の前で折れるようにする(2026-12-25)
+    while (k > 0 && !(fine && HEAD.test(out[k])) && width(out[k].replace(/[、。！？」』）\s]/g, '')) <= 3 && !/^\s+$/.test(out[k - 1])) {
       out.splice(k - 1, 2, out[k - 1] + out[k]);
+      if (/[A-Za-z0-9\u3040-\u30ff\u3400-\u9fff]/.test(out[--k])) break;   // 記号だけ(「−／+」)なら、もう 1 つ前にも付ける
     }
     if (last && !fine) for (k = out.length - 1; k >= 2 && /^\s+$/.test(out[k - 1]) && !/^\s+$/.test(out[k]) &&
         width(out[k].replace(/[、。！？」』）\s]/g, '')) <= 3 && width(out[k - 2] + out[k]) <= 8; k -= 2) {
@@ -118,7 +125,10 @@
       // 句読点で終わり、次に印(<code>CANDLE</code>、<code>BONFIRE</code>)が続くときも、句読点の後で折れるようにする ——
       // keep-all の下では「、」と英字の間で折れず、効果の名前を並べた表が画面の 2.5 倍に広がった
       // ただし、段落の最後が 1〜2 字の印だけ(キーの並びの最後の「⌫」)なら折らない —— その印だけが次の行に残る
-      var after = /[、。，／・]$/.test(n.data) && n.nextSibling && !(!n.nextSibling.nextSibling && n.nextSibling.textContent.trim().length <= 2);
+      // 印の後ろが句点だけのとき(「PIXELS、FX。」)も同じ
+      var nx = n.nextSibling, nn = nx && nx.nextSibling;
+      var tiny = nx && nx.textContent.trim().length <= 2 && (!nn || (nn.nodeType === 3 && !nn.nextSibling && /^[。、！？）)」』\s]*$/.test(nn.data)));
+      var after = /[、。，／・]$/.test(n.data) && nx && !tiny;
       if (ps.length < 2 && !after && ps.join('') === n.data) return;
       var f = document.createDocumentFragment();
       ps.forEach(function (p, i) {
@@ -144,12 +154,12 @@
     });
   }
 
-  // 短い名前(「Art-Net」「Wi-Fi」「S60-C」「16-bit」)は、ハイフンの後で折らない(2026-12-25。日本語と中国語のページ)。
+  // 短い名前(「Art-Net」「Wi-Fi」「S60-C」「16-bit」)は、ハイフンの後で折らない(2026-12-25。どの言語でも)。
   // 字は足さず、名前だけを折らない塊にする —— 写した文や検索に余計な字を混ぜない。「Pixel-Scheinwerfer」のような長い語は折ってよい
   function keepNames() {
     var NAME = /(^|[^A-Za-z0-9\u00c0-\u024f\u1e00-\u1eff-])([A-Za-z0-9]{1,4}(?:-[A-Za-z0-9]{1,3})+)(?![A-Za-z0-9\u00c0-\u024f\u1e00-\u1eff])/;
     var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), list = [], n, m;
-    while ((n = tw.nextNode())) if (NAME.test(n.data) && n.parentNode && !SKIP[n.parentNode.nodeName]) list.push(n);
+    while ((n = tw.nextNode())) if (NAME.test(n.data) && n.parentNode && (!SKIP[n.parentNode.nodeName] || n.parentNode.nodeName === 'CODE')) list.push(n);
     list.forEach(function (n) {
       while ((m = NAME.exec(n.data))) {
         var mid = n.splitText(m.index + m[1].length), rest = mid.splitText(m[2].length), box = document.createElement('span');
@@ -176,8 +186,27 @@
     });
   }
 
+  // 段落の最後が 1〜3 字の印(「比如 <code>×4</code>。」)なら、その前の語と 1 つの塊にする —— 印だけが次の行に残る(2026-12-25)
+  function keepLastMark() {
+    Array.prototype.forEach.call(document.querySelectorAll('p,li,dd'), function (el) {
+      var end = el.lastChild, mark = end;
+      if (end && end.nodeType === 3 && /^[。、！？）)」』\s]*$/.test(end.data)) mark = end.previousSibling; else end = null;
+      if (!mark || mark.nodeName !== 'CODE' || mark.textContent.length > 3) return;
+      var from = mark, word = '';   // 前の語は、直前の印(.zw)から後ろの字(walk が「比如」と空白を別の節に分けている)
+      while (from.previousSibling && from.previousSibling.nodeType === 3) { from = from.previousSibling; word = from.data + word; }
+      if (!/\S\s$/.test(word) || word.length > 12) return;
+      var box = document.createElement('span');
+      box.style.whiteSpace = 'nowrap';
+      el.insertBefore(box, from);
+      while (box.nextSibling && box.nextSibling !== mark) box.appendChild(box.nextSibling);
+      box.appendChild(mark);
+      if (end) box.appendChild(end);
+    });
+  }
+
   keepNames();   // walk より先に —— 辞書は「Art|-|Net」と 3 つに割るので、後では拾えない
   walk(document.body);
+  keepLastMark();
   glueLastWord();
   var css = document.createElement('style');
   css.textContent = '.zw::before { content: "\\200B"; }';
