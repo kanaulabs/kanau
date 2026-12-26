@@ -53,6 +53,10 @@
 .start .nts dt { color: var(--mute); font-size: 0.85rem; font-weight: 600; line-height: 2; }
 .start .nts dd { margin: 0; }
 .start dd { text-wrap: pretty; }   /* 本文の段落(theme.css の p・li)と同じ折り方 */
+/* 使う機器ごとに中身が分かれる手順(名前 | すること) */
+.start .cases { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.5rem 1.4em; margin: 0.6rem 0 0.7rem; }
+.start .cases dt { font-weight: 600; }
+.start .cases dd { margin: 0; color: var(--sub); }
 .start .more { display: inline-block; margin-top: 0.4rem; padding: 0.6rem 0; color: var(--amberInk); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
 .start .more:hover { text-decoration: underline; }
 
@@ -149,6 +153,8 @@
   .hg summary::after { grid-column: 2; grid-row: 1 / span 2; }
   .hg .in { display: block; padding: 0.5rem 0 1.75rem; }
   .hg .in .tx { padding-top: 0; }
+  .start .cases { display: block; }
+  .start .cases dt { margin-top: 0.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hg summary::after { transition: none; } }
 @media print {
